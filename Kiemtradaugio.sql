@@ -30,17 +30,27 @@ UPDATE products
 SET price = 26000000
 WHERE product_name = 'IPhone 15';	
 
-UPDATE Products 
+UPDATE products 
 SET stock = stock + 10 
 WHERE category_id = (SELECT category_id FROM Categories WHERE category_name = 'Điện tử');
 
-DELETE FROM Products 
+DELETE FROM products 
 WHERE product_id = 4;
 
-DELETE FROM Products 
+DELETE FROM products 
 WHERE price < 1000000;
 
-SELECT * FROM Products;
+SELECT * FROM products; -- lấy ra tất cả sản phẩm có trong bảng 
 
-SELECT * FROM Products 
+SELECT * FROM products 
 WHERE stock > 15;
+
+SELECT * FROM products 
+WHERE price BETWEEN 1000000 AND 25000000;
+
+SELECT * FROM products 
+WHERE product_name <> 'iPhone 15' AND stock > 0;
+
+--  lấy sản phẩm không thuộc danh mục 1 và có giá lớn hơn 500,000
+SELECT * FROM products 
+WHERE category_id != 1 AND price > 500000;
